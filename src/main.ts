@@ -519,6 +519,9 @@ if (shared) enterCrea(shared[1]);
   hub: toHub,
   enterCrea,
   shot: (on = true) => document.body.classList.toggle("shot", on),
+  /** hold actions in real time (screenshots of the doll in motion) */
+  hold: (a: string[] | null) => (input.bot = a ? (new Set(a) as Set<never>) : null),
+  press: (a: string) => input.press(a as never),
   /** Run the current level synchronously with a scripted input route; returns where it ended. */
   sim(route: { hold?: string[]; press?: string[]; frames?: number; until?: string; max?: number; log?: boolean }[], maxFrames = 60 * 300) {
     if (!game) return null;

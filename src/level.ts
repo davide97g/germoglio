@@ -399,7 +399,25 @@ export class Level {
           t.position.set(sx, 0.85, 0);
           g.add(t);
         }
-        const top = new THREE.Mesh(new RoundedBoxGeometry(1.9, 0.32, 0.25, 2, 0.06), felt(0x6f9a45));
+        const c = document.createElement("canvas");
+        c.width = 256;
+        c.height = 48;
+        const cg = c.getContext("2d")!;
+        cg.fillStyle = "#6f9a45";
+        cg.fillRect(0, 0, 256, 48);
+        cg.font = "bold 34px 'Patrick Hand', 'Comic Sans MS', sans-serif";
+        cg.textAlign = "center";
+        cg.textBaseline = "middle";
+        cg.fillStyle = "#f3ead8";
+        cg.fillText("VIA", 128, 26);
+        cg.setLineDash([6, 5]);
+        cg.strokeStyle = "rgba(243,234,216,0.7)";
+        cg.lineWidth = 2;
+        cg.strokeRect(6, 6, 244, 36);
+        const tx = new THREE.CanvasTexture(c);
+        tx.colorSpace = THREE.SRGBColorSpace;
+        const fm = new THREE.MeshPhysicalMaterial({ map: tx, roughness: 1, sheen: 0.6, sheenColor: new THREE.Color(0xd8f0c0) });
+        const top = new THREE.Mesh(new RoundedBoxGeometry(1.9, 0.36, 0.25, 2, 0.06), [felt(0x6f9a45), felt(0x6f9a45), felt(0x6f9a45), felt(0x6f9a45), fm, felt(0x6f9a45)]);
         top.position.y = 1.8;
         g.add(sh(top));
         g.position.set(e.x, e.y, LZ[e.l] - 0.55);
@@ -1071,16 +1089,17 @@ function bubbleMat() {
   if (_bubble) return _bubble;
   _bubble = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
-    roughness: 0.05,
+    roughness: 0.03,
     metalness: 0,
-    opacity: 0.32,
+    opacity: 0.16,
     depthWrite: false,
     iridescence: 1,
     iridescenceIOR: 1.35,
     iridescenceThicknessRange: [180, 520],
     clearcoat: 1,
     transparent: true,
-    envMapIntensity: 1.6,
+    envMapIntensity: 3,
+    specularIntensity: 1,
   });
   return _bubble;
 }

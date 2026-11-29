@@ -43,6 +43,11 @@ function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => 
 }
 
 function table(def: LevelDef, g: THREE.Group, mat: THREE.Material) {
+  // the room's floor far below the tables: what you see down a pit
+  const under = new THREE.Mesh(new THREE.PlaneGeometry(def.x1 - def.x0 + 60, 40), new THREE.MeshBasicMaterial({ color: 0x120c08 }));
+  under.rotation.x = -Math.PI / 2;
+  under.position.set((def.x0 + def.x1) / 2, -2.2, 0);
+  g.add(under);
   // one slab per floor segment: the gaps between them are pits (between two tables, the sink, a river)
   for (const [a, b] of floorSegs(def)) {
     const t = K.sh(new THREE.Mesh(new THREE.BoxGeometry(b - a, 1.2, 30), mat), false, true);
@@ -57,11 +62,12 @@ function table(def: LevelDef, g: THREE.Group, mat: THREE.Material) {
     }
   }
 }
-function backdrop(def: LevelDef, g: THREE.Group, mat: THREE.Material, z = -6.2, h = 14, y = 5) {
+function backdrop(def: LevelDef, g: THREE.Group, mat: THREE.Material, z = -6.2, h = 14, y = h / 2 - 0.05, shadows = false) {
   const w = def.x1 - def.x0 + 30;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
   m.position.set((def.x0 + def.x1) / 2, y, z);
-  m.receiveShadow = true;
+  // painted skies don't take the key light's shadows (that made the blue blobs in the mock)
+  m.receiveShadow = shadows;
   g.add(m);
   return m;
 }
@@ -404,7 +410,7 @@ export const THEME_DEFS: Record<string, ThemeDef> = {
           }
       });
       tiles.repeat.set((def.x1 - def.x0 + 30) / 2.4, 14 / 2.4);
-      backdrop(def, g, new THREE.MeshStandardMaterial({ map: tiles, roughness: 0.35 }), -5.2);
+      backdrop(def, g, new THREE.MeshStandardMaterial({ map: tiles, roughness: 0.35 }), -5.2, 14, 6.95, true);
       const r = rng(7);
       // shelf with jars
       const shelf = K.sh(new THREE.Mesh(new THREE.BoxGeometry(def.x1 - def.x0 + 20, 0.15, 1.0), pbr("plywood", { repeat: [10, 0.5], color: 0xc9a070 })));
@@ -586,7 +592,7 @@ export const THEME_DEFS: Record<string, ThemeDef> = {
     warm: 1.2,
     build(def, g) {
       table(def, g, pbr("wood_table_worn", { repeat: [(def.x1 - def.x0 + 40) / 6, 4], color: 0x9a7a5a, roughness: 0.95 }));
-      backdrop(def, g, pbr("plywood", { repeat: [(def.x1 - def.x0 + 30) / 4, 3], color: 0x8a6a4c }), -5.5);
+      backdrop(def, g, pbr("plywood", { repeat: [(def.x1 - def.x0 + 30) / 4, 3], color: 0x8a6a4c }), -5.5, 14, 6.95, true);
       const r = rng(23);
       // roof beams and a round window with a strong beam of light
       const beamMat = pbr("plywood", { repeat: [0.3, 3], color: 0x7a5a3c });
@@ -658,7 +664,7 @@ export const THEME_DEFS: Record<string, ThemeDef> = {
         c.fill();
       });
       peg.repeat.set((def.x1 - def.x0 + 30) / 0.6, 14 / 0.6);
-      backdrop(def, g, new THREE.MeshStandardMaterial({ map: peg, roughness: 0.85 }), -5);
+      backdrop(def, g, new THREE.MeshStandardMaterial({ map: peg, roughness: 0.85 }), -5, 14, 6.95, true);
       const r = rng(29);
       for (let x = def.x0; x < def.x1; x += 3 + r() * 3) {
         const s = K.spool(0.3 + r() * 0.2, 0.7, K.BTN[Math.floor(r() * 7)]);
