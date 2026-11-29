@@ -80,6 +80,7 @@ export class Game {
   private tmp = new THREE.Vector3();
   private finishT = 0;
   private stepPhase = 0;
+  private waveT = 1.2;
 
   constructor(
     def: LevelDef,
@@ -556,6 +557,13 @@ export class Game {
       landed: this.landed,
       pushing: false,
     });
+    if (this.state === "finished") {
+      this.waveT -= dt;
+      if (this.waveT < 0) {
+        this.waveT = 2.4;
+        this.doll.wave();
+      }
+    }
     if (this.grab?.k === "rope") this.doll.root.rotation.z = -this.grab.rope.angle * 0.8;
     else this.doll.root.rotation.z *= 0.8;
 
@@ -586,7 +594,7 @@ export class Game {
     // camera: side-on, a little above, leading where the doll runs
     const D = L.def;
     const lead = THREE.MathUtils.clamp(v.x * 0.28, -0.9, 0.9);
-    const cx = THREE.MathUtils.clamp(p.x + lead, D.x0 + 3.2, D.x1 - 3.2);
+    const cx = THREE.MathUtils.clamp(p.x + lead, D.x0 + 3.2, D.x1 - 3.2) + (this.state === "finished" ? 1.3 : 0);
     const fin = this.state === "finished";
     const tz = (fin ? 5.0 : 6.7) + LZ[this.layer] * 0.4;
     const target = this.tmp.set(cx, Math.max(1.4, p.y + (fin ? 0.8 : 1.2)), tz);

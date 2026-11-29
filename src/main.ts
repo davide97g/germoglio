@@ -135,7 +135,11 @@ function startLevel(def: LevelDef, index: number, test = false) {
       updatePrizes();
     },
     checkpoint: () => toast("Punto di controllo", 1200),
-    finish: (r) => setTimeout(() => showResults(r), 1600),
+    finish: (r) => {
+      $("combo").classList.remove("on");
+      $("score").textContent = String(r.score);
+      setTimeout(() => showResults(r), 1600);
+    },
     gameover: () => {
       show("over");
     },
@@ -520,6 +524,12 @@ if (shared) enterCrea(shared[1]);
   enterCrea,
   shot: (on = true) => document.body.classList.toggle("shot", on),
   /** hold actions in real time (screenshots of the doll in motion) */
+  outfit: (o: Record<string, string>) => {
+    Object.assign(load().outfit, o);
+    hub.setOutfit(load().outfit, gfx.quality === "high");
+    hub.view = "wardrobe";
+    $("menu").classList.add("hidden");
+  },
   hold: (a: string[] | null) => (input.bot = a ? (new Set(a) as Set<never>) : null),
   press: (a: string) => input.press(a as never),
   /** Run the current level synchronously with a scripted input route; returns where it ended. */

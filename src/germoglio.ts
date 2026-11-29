@@ -367,7 +367,7 @@ export function makeGermoglio(outfit: Outfit, hq = true): Doll {
       [4.3, 1.15, 0.03],
     ]) {
       const d = new THREE.Mesh(new THREE.CircleGeometry(r, 16), dot);
-      const p = V(Math.sin(e) * Math.cos(a) * 0.36 * 1.1, Math.cos(e) * 0.36 * 0.55 + 0.172, Math.sin(e) * Math.sin(a) * 0.36 * 1.05);
+      const p = V(Math.sin(e) * Math.cos(a) * 0.36 * 1.1 * 1.025, Math.cos(e) * 0.36 * 0.55 * 1.04 + 0.172, Math.sin(e) * Math.sin(a) * 0.36 * 1.05 * 1.025);
       d.position.copy(p);
       d.lookAt(p.clone().multiply(V(1, 3, 1)).add(V(0, 0.3, 0)).add(headG.position.clone().multiplyScalar(0)));
       d.lookAt(V(p.x * 2, p.y * 2 + 0.5, p.z * 2));

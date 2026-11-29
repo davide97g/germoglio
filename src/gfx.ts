@@ -118,7 +118,8 @@ export class Gfx {
   }
 
   pixelRatio() {
-    return this.quality === "high" ? Math.min(devicePixelRatio, 1.5) : Math.min(devicePixelRatio, 1);
+    // low quality still renders above 1x on retina phones, or everything looks smeared
+    return this.quality === "high" ? Math.min(devicePixelRatio, 1.5) : Math.min(devicePixelRatio, devicePixelRatio >= 2 ? 1.4 : 1);
   }
   private setShadowRes() {
     const s = this.quality === "high" ? 2048 : 1024;
@@ -144,7 +145,7 @@ export class Gfx {
       this.ao.setQualityMode("Low");
       this.composer.addPass(this.ao);
     } else this.ao = null;
-    this.dof = new DepthOfFieldEffect(this.camera, { worldFocusDistance: 7, worldFocusRange: 1.5, bokehScale: hq ? 12 : 7, resolutionScale: hq ? 0.5 : 0.35 });
+    this.dof = new DepthOfFieldEffect(this.camera, { worldFocusDistance: 7, worldFocusRange: hq ? 1.5 : 2.6, bokehScale: hq ? 12 : 4, resolutionScale: hq ? 0.5 : 0.35 });
     this.dof.target = this.focus;
     this.composer.addPass(new EffectPass(this.camera, this.dof));
     const tone = new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC });
