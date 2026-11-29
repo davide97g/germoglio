@@ -40,7 +40,7 @@ class GradeEffect extends Effect {
 export class Gfx {
   renderer: THREE.WebGLRenderer;
   scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(30, 1, 0.1, 120);
+  camera = new THREE.PerspectiveCamera(30, 1, 0.2, 70);
   composer!: EffectComposer;
   dof!: DepthOfFieldEffect;
   ao: InstanceType<typeof N8AOPostPass> | null = null;
@@ -144,7 +144,7 @@ export class Gfx {
       this.ao.setQualityMode("Low");
       this.composer.addPass(this.ao);
     } else this.ao = null;
-    this.dof = new DepthOfFieldEffect(this.camera, { worldFocusDistance: 8, worldFocusRange: 2.6, bokehScale: hq ? 4.2 : 3, resolutionScale: hq ? 0.5 : 0.35 });
+    this.dof = new DepthOfFieldEffect(this.camera, { worldFocusDistance: 7, worldFocusRange: 1.5, bokehScale: hq ? 12 : 7, resolutionScale: hq ? 0.5 : 0.35 });
     this.dof.target = this.focus;
     this.composer.addPass(new EffectPass(this.camera, this.dof));
     const tone = new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC });

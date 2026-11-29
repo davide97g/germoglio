@@ -299,7 +299,7 @@ export const THEME_DEFS: Record<string, ThemeDef> = {
   orto: {
     id: "orto",
     name: "L'orto sul tavolo",
-    tints: { card: 0xc9b393, felt: 0x7da352, wood: 0xd9b98a, sponge: 0xe8b84a },
+    tints: { card: 0xeadcc6, felt: 0x7da352, wood: 0xd9b98a, sponge: 0xe8b84a },
     bg: 0x3a2c20,
     key: [0xffd6a0, 3.6],
     hemi: [0xb9d3f0, 0x7a5232, 0.45],
@@ -359,6 +359,7 @@ export const THEME_DEFS: Record<string, ThemeDef> = {
           s2.position.y = 0.45;
           const h = new THREE.Group();
           h.add(s2);
+          h.userData.face = true;
           return h;
         },
         () => K.pencil(2.2, 0x3d7ea6),
@@ -373,7 +374,7 @@ export const THEME_DEFS: Record<string, ThemeDef> = {
   cucina: {
     id: "cucina",
     name: "La cucina",
-    tints: { card: 0xc4ad8c, felt: 0xc8443a, wood: 0xd8b07c, sponge: 0xeac24e },
+    tints: { card: 0xe6d6bc, felt: 0xc8443a, wood: 0xd8b07c, sponge: 0xeac24e },
     bg: 0x2c2620,
     key: [0xfff0dc, 3.3],
     hemi: [0xd8e6f0, 0x8a6a4a, 0.5],
@@ -434,7 +435,7 @@ export const THEME_DEFS: Record<string, ThemeDef> = {
   bosco: {
     id: "bosco",
     name: "Il bosco in scatola",
-    tints: { card: 0xa8916e, felt: 0x5c7d3a, wood: 0x9a7650, sponge: 0x8cae4a },
+    tints: { card: 0xd8c4a4, felt: 0x5c7d3a, wood: 0x9a7650, sponge: 0x8cae4a },
     bg: 0x1c2218,
     key: [0xffe2b0, 2.8],
     hemi: [0x9ec9b8, 0x3a3020, 0.45],
@@ -506,7 +507,7 @@ export const THEME_DEFS: Record<string, ThemeDef> = {
   luna: {
     id: "luna",
     name: "Il luna park nella scatola",
-    tints: { card: 0xc2a682, felt: 0xd94b3f, wood: 0xd9b98a, sponge: 0xeab04a },
+    tints: { card: 0xe2cba8, felt: 0xd94b3f, wood: 0xd9b98a, sponge: 0xeab04a },
     bg: 0x14121c,
     key: [0xffc89a, 2.4],
     hemi: [0x6a6aa8, 0x4a3020, 0.4],
@@ -559,22 +560,23 @@ export const THEME_DEFS: Record<string, ThemeDef> = {
       }
       foreground(def, g, r, [() => popcorn(), () => K.spool(0.5, 1.1, 0xd94b3f), () => K.yarnBall(0.45, 0xf2c14e), () => ticket()]);
       decoEnts(def, g, (n, c) => (n === "tent" ? tent(2.4, 1.6, c ?? 0x3d7ea6, 0xf3ead8) : n === "popcorn" ? popcorn() : commonDeco(n, c)));
-      const lights: THREE.PointLight[] = [];
-      for (let x = def.x0 + 4; x < def.x1; x += 12) {
-        const l = new THREE.PointLight(0xffa860, 4, 7, 2);
-        l.position.set(x, 3.2, -1.2);
+      const lights: THREE.Sprite[] = [];
+      for (let x = def.x0 + 3; x < def.x1; x += 6) {
+        const l = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft(), color: 0xffb070, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.25, depthWrite: false }));
+        l.scale.set(5, 2.4, 1);
+        l.position.set(x, 3.6, -2.7);
         g.add(l);
         lights.push(l);
       }
       return (t) => {
-        lights.forEach((l, i) => (l.intensity = 3.5 + Math.sin(t * 2 + i) * 0.6));
+        lights.forEach((l, i) => (l.material.opacity = 0.22 + Math.sin(t * 2 + i) * 0.05));
       };
     },
   },
   soffitta: {
     id: "soffitta",
     name: "La soffitta",
-    tints: { card: 0xb59d7a, felt: 0x8e5bb5, wood: 0xa8805a, sponge: 0xd9a84a },
+    tints: { card: 0xd6c0a0, felt: 0x8e5bb5, wood: 0xa8805a, sponge: 0xd9a84a },
     bg: 0x1a140f,
     key: [0xffc888, 3.0],
     hemi: [0x8a8070, 0x3a2a1a, 0.32],
@@ -636,7 +638,7 @@ export const THEME_DEFS: Record<string, ThemeDef> = {
   crea: {
     id: "crea",
     name: "Crea",
-    tints: { card: 0xc9b393, felt: 0x7da352, wood: 0xd9b98a, sponge: 0xe8b84a },
+    tints: { card: 0xeadcc6, felt: 0x7da352, wood: 0xd9b98a, sponge: 0xe8b84a },
     bg: 0x2a2018,
     key: [0xffd6a0, 3.4],
     hemi: [0xc9d8e8, 0x7a5232, 0.5],
@@ -673,7 +675,7 @@ function foreground(def: LevelDef, g: THREE.Group, r: () => number, makers: (() 
   for (let x = def.x0 - 2; x < def.x1 + 2; x += 3.2 + r() * 3.5) {
     const o = makers[Math.floor(r() * makers.length)]();
     o.position.set(x, 0, 2.7 + r() * 1.2);
-    o.rotation.y = r() * Math.PI * 2;
+    o.rotation.y = o.userData.face ? (r() - 0.5) * 0.6 : r() * Math.PI * 2;
     g.add(o);
   }
   // scattered buttons on the table
@@ -729,7 +731,7 @@ function popcorn() {
   g.add(box);
   const pm = felt(0xfff4d6);
   for (let i = 0; i < 14; i++) {
-    const p = new THREE.Mesh(new THREE.IcosahedronGeometry(0.09, 0), pm);
+    const p = new THREE.Mesh(new THREE.IcosahedronGeometry(0.09, 2), pm);
     p.position.set((Math.random() - 0.5) * 0.45, 0.9 + Math.random() * 0.2, (Math.random() - 0.5) * 0.45);
     g.add(p);
   }

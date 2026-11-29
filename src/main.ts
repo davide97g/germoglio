@@ -19,6 +19,7 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getEleme
 const params = new URLSearchParams(location.search);
 const bar = $("bar").firstElementChild as HTMLElement;
 const setLoad = (p: number, msg?: string) => {
+  if (!document.getElementById("loading")) return;
   bar.style.width = `${Math.round(p * 100)}%`;
   if (msg) $("load-msg").textContent = msg;
 };

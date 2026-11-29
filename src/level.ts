@@ -523,7 +523,7 @@ export class Level {
       case "crate": {
         const s = e.s ?? 0.8;
         const g = new THREE.Group();
-        g.add(new THREE.Mesh(new RoundedBoxGeometry(s, s, s, 2, 0.02), m1("crate", () => pbr("cardboard001", { repeat: [0.45, 0.45], color: 0xd9c09a }))));
+        g.add(new THREE.Mesh(new RoundedBoxGeometry(s, s, s, 2, 0.02), m1("crate", () => pbr("cardboard001", { repeat: [0.45, 0.45], color: 0xb8a68c }))));
         const handle = new THREE.Mesh(new THREE.CapsuleGeometry(0.045 * s * 1.25, 0.18 * s * 1.25, 3, 8), matte(0x2a1d12, 1));
         handle.rotation.z = Math.PI / 2;
         handle.position.set(0, s * 0.25, s / 2 + 0.002);
@@ -718,9 +718,16 @@ export class Level {
         const base = sh(new THREE.Mesh(new RoundedBoxGeometry(e.w, 0.14, z1 - z0 - 0.1, 2, 0.05), felt(0x5a3a22)));
         base.position.set(e.x + e.w / 2, e.y + 0.07, (z0 + z1) / 2);
         g.add(base);
-        const light = new THREE.PointLight(0xff8a3a, 3, 4, 2);
-        light.position.set(e.x + e.w / 2, e.y + 0.6, z1 + 0.2);
-        g.add(light);
+        // fake light: additive glow + a warm pool on the floor (real point lights per hazard cost too much)
+        const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft(), color: 0xff8a3a, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.5, depthWrite: false }));
+        glow.scale.set(e.w + 1.4, 1.6, 1);
+        glow.position.set(e.x + e.w / 2, e.y + 0.45, z1 + 0.1);
+        g.add(glow);
+        const pool = new THREE.Mesh(new THREE.PlaneGeometry(e.w + 2.4, z1 - z0 + 2.2), new THREE.MeshBasicMaterial({ map: soft(), color: 0xff7a2a, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.35, depthWrite: false }));
+        pool.rotation.x = -Math.PI / 2;
+        pool.position.set(e.x + e.w / 2, e.y + 0.012, (z0 + z1) / 2);
+        g.add(pool);
+        const light = { set intensity(v: number) { glow.material.opacity = v * 0.18; (pool.material as THREE.MeshBasicMaterial).opacity = v * 0.12; } };
         G.add(g);
         const period = e.period,
           phase = e.phase ?? 0;
@@ -759,9 +766,11 @@ export class Level {
           G.add(s);
           sparks.push(s);
         }
-        const light = new THREE.PointLight(0x6aa8ff, 0, 3, 2);
-        light.position.set(e.x + e.w / 2, e.y + e.h + 0.3, z1 + 0.3);
-        G.add(light);
+        const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft(), color: 0x6aa8ff, blending: THREE.AdditiveBlending, transparent: true, opacity: 0, depthWrite: false }));
+        glow.scale.set(e.w + 1.2, e.h + 1.0, 1);
+        glow.position.set(e.x + e.w / 2, e.y + e.h / 2 + 0.1, z1 + 0.15);
+        G.add(glow);
+        const light = { set intensity(v: number) { glow.material.opacity = Math.min(0.9, v * 0.2); } };
         const period = e.period,
           phase = e.phase ?? 0,
           off = e.off;

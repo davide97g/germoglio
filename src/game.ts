@@ -582,8 +582,8 @@ export class Game {
     const lead = THREE.MathUtils.clamp(v.x * 0.28, -0.9, 0.9);
     const cx = THREE.MathUtils.clamp(p.x + lead, D.x0 + 3.2, D.x1 - 3.2);
     const fin = this.state === "finished";
-    const tz = (fin ? 5.4 : 7.6) + LZ[this.layer] * 0.4;
-    const target = this.tmp.set(cx, Math.max(1.5, p.y + (fin ? 0.9 : 1.35)), tz);
+    const tz = (fin ? 5.0 : 6.7) + LZ[this.layer] * 0.4;
+    const target = this.tmp.set(cx, Math.max(1.4, p.y + (fin ? 0.8 : 1.2)), tz);
     const kx = Math.min(1, dt * 4.5),
       ky = Math.min(1, dt * 3);
     this.camPos.x += (target.x - this.camPos.x) * kx;
@@ -604,7 +604,7 @@ export class Game {
     this.layer = layer;
     this.body.setTranslation({ x, y, z: LZ[layer] }, true);
     this.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
-    this.camPos.set(x, y + 1.35, 7.6 + LZ[layer] * 0.4);
+    this.camPos.set(x, y + 1.2, 6.7 + LZ[layer] * 0.4);
     this.camLook.set(x, y + 0.4, LZ[layer] * 0.6);
   }
 

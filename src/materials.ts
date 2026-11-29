@@ -300,7 +300,7 @@ function kraftTex() {
   if (kraftMaps) return kraftMaps;
   const N = 512;
   const [c, g] = canvas(N, N);
-  g.fillStyle = "#a88b66";
+  g.fillStyle = "#c9aa80";
   g.fillRect(0, 0, N, N);
   const r = rng(11);
   for (let i = 0; i < 9000; i++) {
@@ -312,10 +312,9 @@ function kraftTex() {
     const x = r() * N,
       y = r() * N,
       rad = 30 + r() * 80;
-    const gr = g.createRadialGradient(x, y, rad * 0.6, x, y, rad);
-    gr.addColorStop(0, "rgba(90,65,40,0)");
-    gr.addColorStop(0.9, "rgba(90,65,40,0.10)");
-    gr.addColorStop(1, "rgba(90,65,40,0)");
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    gr.addColorStop(0, "rgba(110,80,50,0.07)");
+    gr.addColorStop(1, "rgba(110,80,50,0)");
     g.fillStyle = gr;
     g.fillRect(0, 0, N, N);
   }
