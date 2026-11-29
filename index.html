@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Gomitolo (mock)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #2a2018; font-family: "Patrick Hand", system-ui, sans-serif; }
+      canvas { display: block; }
+      #hud { position: fixed; top: 16px; left: 18px; display: flex; gap: 10px; pointer-events: none; }
+      .tag {
+        background: #f3e6c8; color: #3b2a1c; padding: 4px 14px 2px 22px; font-size: 26px; line-height: 1.1;
+        border-radius: 4px 10px 10px 4px; box-shadow: 0 3px 8px rgba(0,0,0,.35); transform: rotate(-3deg);
+        position: relative; border: 2px dashed rgba(90,60,30,.35); outline: 3px solid #f3e6c8;
+      }
+      .tag::before { content: ""; position: absolute; left: 7px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #2a2018; }
+      .tag.prize { transform: rotate(2deg); background: #e9c46a; outline-color: #e9c46a; }
+      #help { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); color: #f3e6c8; font-size: 20px; opacity: .85; text-shadow: 0 2px 4px rgba(0,0,0,.6); pointer-events: none; white-space: nowrap; }
+      body.shot #help, body.shot #hud { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="hud"><div class="tag" id="score">bottoni 0/4</div><div class="tag prize" id="prize">premio: ?</div></div>
+    <div id="help">A/D muovi · Spazio salta · W/S cambia piano · Shift/E afferra</div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
