@@ -853,7 +853,7 @@ export class Level {
             const u = ((t + (e.phase ?? 0)) % (e.period ?? 3)) / (e.period ?? 3);
             target = u < 0.4 ? 0 : u < 0.5 ? (u - 0.4) / 0.1 : u < 0.85 ? 1 : 1 - (u - 0.85) / 0.15;
           }
-          ext += Math.max(-dt * 2.5, Math.min(dt * 6, target - ext));
+          ext += Math.max(-dt * 1.6, Math.min(dt * 5, target - ext));
           k.pos.copy(start).addScaledVector(dir, ext);
           const back = start.clone().addScaledVector(dir.clone().normalize(), -0.1);
           const extLen = ext * len + 0.2;

@@ -44,6 +44,7 @@ export class Game {
   doll: Doll;
   body: RAPIER.RigidBody;
   probe = new RAPIER.Capsule(HALF, RAD - 0.03);
+  private squish = new RAPIER.Capsule(HALF * 0.5, RAD * 0.45);
   layer = 1;
   grounded = false;
   private wasGrounded = false;
@@ -274,7 +275,7 @@ export class Game {
     this.lives--;
     this.ev.lives(Math.max(0, this.lives), this.maxLives);
     this.ev.sfx(kind === "foil" ? "zap" : "death");
-    this.ev.sfx("death");
+    if (kind === "foil") this.ev.sfx("death");
     const p = this.pos.clone().add(new THREE.Vector3(0, 0.45, 0));
     for (const f of this.fluff) {
       f.m.visible = true;
@@ -416,8 +417,8 @@ export class Game {
       if (this.grounded && ax !== 0 && vy < 1 && !dragging) {
         const w = L.world;
         const dir = { x: Math.sign(ax), y: 0, z: 0 };
-        const low = w.castRay(new RAPIER.Ray({ x: p.x, y: p.y - FOOT + 0.06, z: p.z }, dir), RAD + 0.12, true, undefined, undefined, undefined, this.body);
-        const high = w.castRay(new RAPIER.Ray({ x: p.x, y: p.y - FOOT + 0.4, z: p.z }, dir), RAD + 0.2, true, undefined, undefined, undefined, this.body);
+        const low = w.castRay(new RAPIER.Ray({ x: p.x, y: p.y - FOOT + 0.15, z: p.z }, dir), RAD + 0.12, true, undefined, undefined, undefined, this.body);
+        const high = w.castRay(new RAPIER.Ray({ x: p.x, y: p.y - FOOT + 0.45, z: p.z }, dir), RAD + 0.2, true, undefined, undefined, undefined, this.body);
         if (low && !high) vy = 3.6;
       }
       this.body.setLinvel({ x: vx, y: vy, z: vz }, true);
@@ -456,6 +457,9 @@ export class Game {
     const q = this.pos;
     const killY = L.def.killY ?? -2.5;
     if (q.y < killY) return this.die("fall");
+    // squashed by a piston / platform: a moving solid ends up deep inside the doll
+    const deep = L.world.intersectionWithShape({ x: q.x, y: q.y, z: q.z }, { x: 0, y: 0, z: 0, w: 1 }, this.squish, undefined, undefined, undefined, this.body, (c) => L.kinByCollider.has(c.handle));
+    if (deep) return this.die("squish");
     for (const h of L.hazards) {
       if (!h.on()) continue;
       const b = h.box;

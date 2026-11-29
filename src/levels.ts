@@ -39,7 +39,7 @@ export const LEVELS: LevelDef[] = [
       // seesaw section: landing shelf
       B(36, 0, 3.5, 1.2, "card"),
       // rope over the gap between the tables
-      B(46.5, 0, 3.2, 1.0, "felt"),
+      B(45.6, 0, 4.1, 0.9, "felt"),
       // gate section
       B(57.5, 0, 0.6, 3.2, "card", 0, 0),
       B(57.5, 0, 0.6, 3.2, "card", 2, 2),
@@ -64,7 +64,7 @@ export const LEVELS: LevelDef[] = [
       { k: "rope", x: 42.8, y: 5.0, l: 1, len: 3.4 },
       ...arc(40.6, 2.4, 5, 4.6, 1.2),
       prize(42.8, 4.1, "color-muschio", 1),
-      { k: "checkpoint", x: 48.6, y: 1.0, l: 1 },
+      { k: "checkpoint", x: 48.6, y: 0.9, l: 1 },
       { k: "crate", x: 52.6, y: 0, l: 1 },
       { k: "button", x: 55.9, y: 0, l: 1, sig: "g1" },
       { k: "gate", x: 57.5, y: 0, w: 0.6, h: 3.2, l0: 1, l1: 1, sig: "g1" },
@@ -132,9 +132,9 @@ export const LEVELS: LevelDef[] = [
       { k: "fire", x: 38.6, y: 0.4, w: 2, l0: 1, l1: 2, period: 2.4, phase: 0.8 },
       { k: "fire", x: 42.2, y: 0.4, w: 2, l0: 1, l1: 2, period: 2.4, phase: 1.6 },
       { k: "foil", x: 33.5, y: 0, w: 13, h: 0.1, l0: 0, l1: 0 },
-      { k: "mover", x: 34.6, y: 1.7, w: 1.8, h: 0.22, l0: 1, l1: 1, m: "wood", path: [[7.6, 0]], speed: 1.6 },
-      ...row(35.2, 2.6, 9, 0.9),
-      prize(39.4, 3.9, "scarf-rossa", 1),
+      { k: "mover", x: 34.6, y: 1.25, w: 1.8, h: 0.22, l0: 1, l1: 1, m: "wood", path: [[7.6, 0]], speed: 1.6 },
+      ...row(35.2, 2.2, 9, 0.9),
+      prize(39.4, 3.5, "scarf-rossa", 1),
       { k: "mover", x: 50.0, y: 0.1, w: 1.5, h: 0.25, l0: 1, l1: 1, m: "felt", path: [[0, 2.7]], speed: 1.2 },
       ...row(50.75, 1.2, 3, 0, 1, 0.8),
       prize(53.3, 4.5, "eyes-ricamati", 1),
