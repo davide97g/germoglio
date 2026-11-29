@@ -311,6 +311,7 @@ const click = (id: string, f: () => void) =>
     f();
   });
 click("m-play", () => {
+  $("menu").classList.add("hidden");
   levelList();
   show("levels");
 });
@@ -321,10 +322,12 @@ click("m-wardrobe", () => {
   show("wardrobe");
 });
 click("m-stickers", () => {
+  $("menu").classList.add("hidden");
   stickerBook();
   show("stickers");
 });
 click("m-options", () => {
+  $("menu").classList.add("hidden");
   optionsUi();
   show("options");
 });
