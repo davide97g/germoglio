@@ -851,9 +851,10 @@ export class Level {
           if (e.sig) target = sig(e.sig) ? 1 : 0;
           else {
             const u = ((t + (e.phase ?? 0)) % (e.period ?? 3)) / (e.period ?? 3);
-            target = u < 0.4 ? 0 : u < 0.5 ? (u - 0.4) / 0.1 : u < 0.85 ? 1 : 1 - (u - 0.85) / 0.15;
+            target = u < 0.45 ? 0 : 1;
           }
-          ext += Math.max(-dt * 1.6, Math.min(dt * 5, target - ext));
+          // rise at ~3 units/s whatever the stroke, come down a bit faster
+          ext += Math.max((-dt * 3.6) / len, Math.min((dt * 3) / len, target - ext));
           k.pos.copy(start).addScaledVector(dir, ext);
           const back = start.clone().addScaledVector(dir.clone().normalize(), -0.1);
           const extLen = ext * len + 0.2;

@@ -265,8 +265,10 @@ export class Game {
     }
   }
 
+  lastDeath = "";
   die(kind: string) {
     if (this.state !== "play") return;
+    this.lastDeath = kind;
     if (this.grab) this.release();
     this.state = "dead";
     this.deadT = 0;
@@ -395,7 +397,7 @@ export class Game {
       let vx = v.x + (ax * maxV + base - v.x) * Math.min(1, accel * dt);
       let vy = v.y;
       if (this.jumpBuf > 0 && this.coyote > 0 && !dragging) {
-        vy = JUMP + Math.max(0, this.platVel.y) * 0.5;
+        vy = JUMP + Math.min(2, Math.max(0, this.platVel.y) * 0.4);
         this.jumpBuf = 0;
         this.coyote = 0;
         this.jumpHeld = true;
