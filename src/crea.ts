@@ -39,14 +39,22 @@ function unb64u(s: string) {
   return Uint8Array.from(b, (c) => c.charCodeAt(0));
 }
 export function encode(d: CreaData): string {
-  const out: number[] = [1, GW, GH];
+  const out: number[] = [2, GW, GH];
   for (let l = 0; l < 3; l++) {
     const c = d.cells[l];
     let i = 0;
     while (i < c.length) {
       const v = c[i];
       let n = 1;
-      while (i + n < c.length && c[i + n] === v && n < 32) n++;
+      while (i + n < c.length && c[i + n] === v && n < 1024) n++;
+      if (v === 0 && n >= 32) {
+        // long empty stretch: marker 7 counts blocks of 32 cells
+        const k = Math.floor(n / 32);
+        out.push((7 << 5) | (k - 1));
+        i += k * 32;
+        continue;
+      }
+      n = Math.min(n, 32);
       out.push((v << 5) | (n - 1));
       i += n;
     }
@@ -59,7 +67,7 @@ export function encode(d: CreaData): string {
 export function decode(code: string): CreaData | null {
   try {
     const b = unb64u(code);
-    if (b[0] !== 1) return null;
+    if (b[0] !== 2) return null;
     const W = b[1],
       H = b[2];
     if (W !== GW || H !== GH) return null;
@@ -71,9 +79,12 @@ export function decode(code: string): CreaData | null {
       while (i < c.length) {
         if (k >= b.length) return null;
         const byte = b[k++];
-        const v = byte >> 5,
+        let v = byte >> 5,
           n = (byte & 31) + 1;
-        if (v > 4) return null;
+        if (v === 7) {
+          v = 0;
+          n *= 32;
+        } else if (v > 4) return null;
         c.fill(v, i, Math.min(c.length, i + n));
         i += n;
       }
