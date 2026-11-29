@@ -1,45 +1,60 @@
-# Gomitolo (craft-mock)
+# Germoglio
 
-Visual mock of a 2.5D craft physics platformer for the December series "Videogiochi della mia infanzia".
-Built to judge look and feel before the full build. It is an original design: a knitted wool doll on a homemade
-craft table (cardboard, felt, buttons, spools, tape, a wooden ruler).
+Platform 2.5D "fatto a mano" per la serie di dicembre "Videogiochi della mia infanzia", ispirato a LittleBigPlanet.
+Germoglio è un personaggio originale: uno spiritello del bosco fatto a maglia (lana salvia e panna, un germoglio con
+due foglie di feltro in testa, occhi a bottone, guance di feltro) che attraversa cinque tavoli di bricolage.
+Nato dal mock visivo `../craft-mock` (lasciato com'è).
 
-## Run
+## Avvio
 
 ```sh
 bun install
-bun run dev        # builds to dist/ and serves http://localhost:5190
-bun run shots      # rebuilds and saves 3 screenshots (1280x720) to shots/ via agent-browser
+bun run dev        # build in dist/ e server su http://localhost:5192
+bun run check      # tsc
+bun run test       # bot che finisce i 5 livelli + giro di Crea (serve il server su :5192 e Google Chrome)
+bun run shots      # screenshot itch (960x720) in itch/out/screenshots e copertina itch/cover.png
 ```
 
-`?wide` in the URL starts on the whole-room camera.
+Parametri URL: `?muto` audio spento, `?tutti` tutti i livelli sbloccati, `?q=low|high` qualità, `#crea=<codice>`
+apre un livello condiviso in Crea.
 
-Controls: A/D or arrows to move, Space to jump (tap for a short hop), W/S or up/down to change plane,
-hold Shift or E to grab the crate.
+Comandi: A/D o frecce muovi, Spazio salta (variabile), W/S o su/giù cambia piano, tieni Shift o E per afferrare,
+Esc/P pausa, M audio. Gamepad (stick/croce, A salta, X/RB/RT afferra, Start pausa) e touch (joystick: scorri su/giù
+per cambiare piano, tasti salta e afferra).
 
-## What is in the mock
+## Cosa c'è
 
-- **Doll**: procedural Three.js (no rigged model). Knit sphere body and head (procedural stockinette normal map),
-  button eyes with thread, stitched smile, felt cheeks and belly patch with running stitches, cross-stitch neck seam,
-  knit beanie with a bouclé pompom. Squash and stretch on jump and landing, waddle and bob when walking, procedural
-  arm/leg swing, arms up in the air, arms forward when grabbing, 3/4 turn toward the direction of travel.
-- **World**: one room about 2.5 screens wide. Painted-cardboard sky, three rows of extruded felt hills, felt rainbow,
-  sun and clouds hung on threads, popsicle-stick fence, felt flowers with button centres, grass felt mats, a taped
-  cardboard box, button-stack stairs, thread spools, tape roll, yarn ball with a needle, pin cushion, scattered buttons.
-- **3 planes** (front/middle/back): W/S hops between them; blocked if something occupies the target plane.
-- **Physics (Rapier)**: dynamic capsule player, grabbable corrugated crate (drag it to climb the box), seesaw (wooden
-  ruler on a spool, revolute joint), 4 score bubbles with a button inside, one prize bubble with a felt star.
-- **Look**: CC0 PBR textures (see CREDITS.md), warm key light with soft VSM shadows, cool sky fill, warm rim,
-  room environment for reflections, GTAO contact shadows, bokeh depth of field focused on the doll, ACES tone
-  mapping, handheld camera wobble, lens vignette, warm grade and film grain. Audio: none.
+- **Germoglio** (`src/germoglio.ts`): proporzioni chibi, maglia procedurale, viso panna ovale con punto festone,
+  bottoni o occhi ricamati che sbattono, germoglio su una molla che ondeggia e rimbalza, arti morbidi (tubi deformati
+  lungo una bezier ogni frame), squash & stretch, gusci di fibre sulla silhouette, saluto. Costumi: 4 cappelli,
+  3 sciarpe, 4 occhi, 5 colori di lana (`src/costumes.ts`).
+- **Gioco** (`src/game.ts`): 3 piani, salto variabile con coyote time e buffer, scalino automatico, afferra:
+  trascina/spingi/tira le casse, appendersi alle spugne (e spostarsi lungo), corde a pendolo (dondola, sali/scendi),
+  leve, pulsanti a pressione (anche con le casse), piattaforme mobili, pistoni, ruote panoramiche, altalene,
+  oggetti fisici che cadono e rimbalzano. Pericoli: fuoco di feltro (anche a tempo), stagnola elettrica (a tempo o
+  spenta da una leva), schiacciamento, buchi tra i tavoli. Punti di controllo con 4 vite ciascuno.
+- **Bolle** con moltiplicatore (prese entro 1,4 s), **premi** che sbloccano costumi e adesivi, tabellone di fine
+  livello (bolle, bonus tempo, tempo, premi x/y), record e premi salvati in localStorage.
+- **5 livelli** (`src/levels.ts`, temi in `src/decor.ts`): l'orto sul tavolo, la cucina, il bosco in scatola,
+  il luna park nella scatola, la soffitta. **Il cassetto** (`src/hub.ts`): scelta del tavolo, armadio, album adesivi,
+  opzioni, nick.
+- **Crea** (`src/crea.ts`): griglia 0,5 su tre piani, cartone/feltro/legno/spugna, cassa, rocchetto, gomitolo,
+  altalena, corda, bolle, partenza, arrivo, controllo, fuoco, adesivi; prova, salva (localStorage), condividi con un
+  codice compatto nell'URL (celle RLE + oggetti, base64url).
+- **Look** (`src/gfx.ts`, `src/materials.ts`): pmndrs postprocessing con profondità di campo bokeh sul personaggio,
+  SMAA, N8AO, tone mapping ACES, vignetta, grana e grade caldo; cartone kraft opaco con onde del cartone ondulato sui
+  tagli, lembi piegati, fibre sul feltro (fresnel), lampada calda con decadimento, polvere nei raggi di luce,
+  ingombri sfocati in primo piano, cieli dipinti senza ombre blu, fulcro dell'altalena leggibile. Qualità alta/bassa
+  (bassa: niente AO, ombre più piccole, DOF più leggero; scelta in automatico sui telefoni).
+- **Audio** (`src/audio.ts`): chitarra fingerpicking (Karplus-Strong), carillon, contrabbasso e shaker, un tema per
+  livello; effetti sintetizzati. M per il muto.
+- **Classifica**: `src/scores.ts` (come i fratelli, `GAME = "germoglio"`), manda la somma dei record.
 
-## What the full game would add
+## Test
 
-- Real level design: 4-6 rooms (garden, kitchen drawer, sewing box, attic), checkpoints, hazards (scissors, iron, pins).
-- More physics toys: wheels, pulleys, rope (yarn) swings, sponge platforms, magnets, breakable paper.
-- Better character: real skinned soft-body or bone chain for limbs, cloth-like secondary motion, expressions
-  (button eyes blink by rotating), costumes from collected bubbles.
-- Feel: coyote time, jump buffering, ledge grab, dust/fluff particles, camera framing zones.
-- Audio: soft felt footsteps, cardboard thumps, bubble pops, a gentle acoustic track.
-- Quality: higher-res textures, real depth-of-field (bokeh with proper gather) and a TAA pass, mobile touch controls,
-  title screen, itch.io build.
+- `test/play.ts`: il bot (`test/routes.ts`) gioca ogni livello dall'inizio all'arrivo con input reali sul motore
+  fisico (simulazione sincrona a passo fisso) e controlla gli errori in console.
+- `test/crea.ts`: dipinge col mouse in Crea, apre il link condiviso in un profilo pulito, verifica che il codice
+  torni identico e finisce il livello col bot.
+- `test/fuzz.ts` (input a caso su ogni livello), `test/tour.ts`, `test/action.ts`, `test/costumes.ts`,
+  `test/devices.ts` (960x720, telefono in orizzontale, 1080p) per gli screenshot.

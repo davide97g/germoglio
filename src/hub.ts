@@ -18,6 +18,7 @@ export class Hub {
   private lampGlow: THREE.Sprite;
   private turn = 0;
   dragging = false;
+  still = false;
 
   constructor() {
     const g = this.group;
@@ -148,15 +149,15 @@ export class Hub {
   update(dt: number, t: number, camera: THREE.PerspectiveCamera, focus: THREE.Vector3) {
     const narrow = innerWidth / innerHeight < 1.3;
     const ward = this.view === "wardrobe";
-    const tp = ward ? new THREE.Vector3(narrow ? 1.2 : 2.25, 1.0, 3.2) : new THREE.Vector3(narrow ? 1.2 : -0.1, 1.55, narrow ? 6.4 : 5.4);
-    const tl = ward ? new THREE.Vector3(narrow ? 1.2 : 2.0, 0.62, -0.5) : new THREE.Vector3(narrow ? 1.2 : 0.2, 1.05, -0.5);
+    const tp = this.still ? new THREE.Vector3(1.2, 1.05, 3.9) : ward ? new THREE.Vector3(narrow ? 1.2 : 2.25, 1.0, 3.2) : new THREE.Vector3(narrow ? 1.2 : -0.1, 1.55, narrow ? 6.4 : 5.4);
+    const tl = this.still ? new THREE.Vector3(1.2, 0.72, -0.5) : ward ? new THREE.Vector3(narrow ? 1.2 : 2.0, 0.62, -0.5) : new THREE.Vector3(narrow ? 1.2 : 0.2, 1.05, -0.5);
     const k = Math.min(1, dt * 3);
     this.camPos.lerp(tp, k);
     this.camLook.lerp(tl, k);
     camera.position.copy(this.camPos).add(new THREE.Vector3(Math.sin(t * 0.3) * 0.05, Math.sin(t * 0.41) * 0.03, 0));
     camera.lookAt(this.camLook);
     if (!this.dragging) this.turn *= Math.exp(-dt * 1.5);
-    this.dollHolder.rotation.y = this.turn + (ward ? Math.sin(t * 0.4) * 0.3 : -0.25);
+    this.dollHolder.rotation.y = this.still ? 0.15 : this.turn + (ward ? Math.sin(t * 0.4) * 0.3 : -0.25);
     this.doll?.update(dt, { vx: 0, vy: 0, grounded: true, grab: 0, hang: false, climb: 0, landed: 0, pushing: false });
     this.lampGlow.material.opacity = 0.5 + Math.sin(t * 3) * 0.03;
     focus.set(1.2, 0.6, -0.5);

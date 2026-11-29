@@ -680,7 +680,9 @@ export const THEME_DEFS: Record<string, ThemeDef> = {
 function foreground(def: LevelDef, g: THREE.Group, r: () => number, makers: (() => THREE.Object3D)[]) {
   for (let x = def.x0 - 2; x < def.x1 + 2; x += 3.2 + r() * 3.5) {
     const o = makers[Math.floor(r() * makers.length)]();
-    o.position.set(x, 0, 2.7 + r() * 1.2);
+    // keep the clutter low so it never hides the doll
+    o.scale.multiplyScalar(0.55 + r() * 0.2);
+    o.position.set(x, 0, 3.1 + r() * 1.1);
     o.rotation.y = o.userData.face ? (r() - 0.5) * 0.6 : r() * Math.PI * 2;
     g.add(o);
   }

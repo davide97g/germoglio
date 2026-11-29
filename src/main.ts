@@ -530,6 +530,7 @@ if (shared) enterCrea(shared[1]);
     hub.view = "wardrobe";
     $("menu").classList.add("hidden");
   },
+  still: (on = true) => (hub.still = on),
   hold: (a: string[] | null) => (input.bot = a ? (new Set(a) as Set<never>) : null),
   press: (a: string) => input.press(a as never),
   /** Run the current level synchronously with a scripted input route; returns where it ended. */
