@@ -299,7 +299,7 @@ export const LEVELS: LevelDef[] = [
       [50, 84],
     ],
     blocks: [
-      B(-6, 0, 1.6, 0.6, "card", 0, 2, 0x7a5a8a),
+      B(-6, 0, 2.0, 0.6, "card", 0, 2, 0x7a5a8a),
       B(-4, 0, 1.6, 1.2, "card", 0, 2, 0x5a7a9a),
       B(-1.8, 0, 2, 1.8, "wood"),
       B(12, 0, 2, 0.9, "card"),
@@ -331,7 +331,7 @@ export const LEVELS: LevelDef[] = [
       { k: "piston", x: 21.6, y: 0, w: 1.4, h: 0.3, l0: 1, l1: 1, m: "wood", dx: 0, dy: 2.6, period: 3.4, phase: 0 },
       { k: "piston", x: 23.8, y: 0, w: 1.4, h: 0.3, l0: 1, l1: 1, m: "wood", dx: 0, dy: 2.6, period: 3.4, phase: 1.7 },
       { k: "foil", x: 27.6, y: 3.4, w: 1.0, h: 0.14, l0: 1, l1: 2, period: 2.4, phase: 0 },
-      { k: "foil", x: 29.9, y: 3.4, w: 1.0, h: 0.14, l0: 1, l1: 2, period: 2.4, phase: 1.2 },
+      { k: "foil", x: 30.6, y: 3.4, w: 1.0, h: 0.14, l0: 1, l1: 2, period: 2.4, phase: 1.2 },
       ...row(26.5, 4.1, 7, 0.8),
       prize(30.9, 5.4, "eyes-assonnati", 1),
       { k: "checkpoint", x: 33, y: 0, l: 1 },

@@ -14,6 +14,11 @@ export const jump = (d: string | null = "right", extra: string[] = []): Step[] =
 export const wait = (until: string, hold: string[] = [], max = 600): Step => ({ hold, until, max, log: true });
 export const frames = (n: number, hold: string[] = [], press?: string[]): Step => ({ hold, frames: n, press });
 export const layer = (up: boolean, hold: string[] = []): Step => ({ hold, press: [up ? "up" : "down"], frames: 14, log: true });
+/** short hop: direction held only for n frames, then just the jump button until landing */
+export const hop = (d: string, n: number): Step[] => [
+  { hold: [d, "jump"], press: ["jump"], frames: n },
+  { hold: ["jump"], until: "g.grounded", max: 150 },
+];
 /** jump while holding grab until something is caught */
 export const catchIt = (d = "right", max = 90): Step[] => [{ hold: [d, "jump", "grab"], press: ["jump"], until: "g.grab", max, log: true }];
 
@@ -149,5 +154,54 @@ export const ROUTES: Record<number, Step[]> = {
     wait("!g.level.hazards[g.level.hazards.length-1].on()", [], 300),
     ...jump(),
     go(74.2, "right", [], 600),
+  ],
+  4: [
+    go(-6.9), ...jump(),
+    go(-4.9, "right", [], 300, true), ...jump(),
+    go(-2.8, "right", [], 300, true), ...jump(),
+    go(0.9, "right", [], 300, true), ...jump(),
+    go(4.3, "right", [], 300, true), ...jump(),
+    go(11.3, "right", [], 400, true), ...jump(),
+    go(13.3, "right", [], 200, true),
+    ...catchIt(),
+    wait("p.x>17.3", ["right", "grab"], 300),
+    frames(6, ["right", "grab", "jump"], ["jump"]),
+    wait("g.grounded", ["right", "jump"], 150),
+    go(20.8, "right", [], 300),
+    wait("g.level.kin[0].pos.y<0.2", [], 400),
+    go(23.3, "right", [], 100),
+    frames(3, ["left"]),
+    wait("g.level.kin[1].pos.y<0.2", [], 400),
+    go(24.4, "right", [], 60),
+    wait("g.level.kin[1].pos.y>2.65", [], 400),
+    ...jump(),
+    go(26.4, "right", [], 200), ...jump(),
+    go(29.2, "right", [], 200, true), ...jump(),
+    wait("g.grounded", [], 60), go(33.5, "left", [], 120), frames(20),
+    wait("g.level.kin[2].pos.x>35.5", [], 900),
+    wait("g.level.kin[2].pos.x<34.9", [], 900),
+    ...hop("right", 26),
+    frames(2),
+    wait("g.level.kin[2].pos.x>40.2", [], 900),
+    ...jump(),
+    go(43.6, "right", [], 200, true),
+    ...catchIt(),
+    wait("g.grab && g.grab.rope && g.grab.rope.angle>0.5", ["right", "grab"], 400),
+    { hold: ["right", "grab", "jump"], press: ["jump"], frames: 4 },
+    wait("g.grab && g.grab.rope && g.grab.rope.anchor.x>47", ["right", "grab"], 120),
+    wait("g.grab && g.grab.rope && g.grab.rope.angle>0.7", ["right", "grab"], 400),
+    wait("g.grounded", ["right"], 150),
+    go(55.2, "right", [], 400),
+    frames(6, ["grab"], ["grab"]),
+    frames(4),
+    go(62.4, "right", [], 400, true), ...jump(),
+    go(64.2, "right", [], 200, true), ...jump(),
+    go(65.8, "right", [], 200, true), ...jump(),
+    go(67.4, "right", [], 200, true),
+    ...catchIt(),
+    wait("p.x>71.3", ["right", "grab"], 300),
+    frames(6, ["right", "grab", "jump"], ["jump"]),
+    wait("g.grounded", ["right", "jump"], 150),
+    go(80.2, "right", [], 600),
   ],
 };

@@ -491,7 +491,7 @@ export class Game {
       }
     }
     for (const ch of L.checks) {
-      if (!ch.active && q.x > ch.x - 0.3 && Math.abs(q.y - ch.y) < 3) {
+      if (!ch.active && ch.x > this.check.x + 0.5 && q.x > ch.x - 0.3 && Math.abs(q.y - ch.y) < 3) {
         for (const o of L.checks) o.active = false;
         ch.active = true;
         (ch.flag as THREE.Mesh).material = felt(0x6f9a45);
