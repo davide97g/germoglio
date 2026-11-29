@@ -97,8 +97,8 @@ export class Game {
     const s = this.level.start;
     this.layer = this.level.startLayer;
     this.check = { x: s.x, y: s.y, layer: this.layer };
-    this.body = this.level.world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(s.x, s.y + 0.2, LZ[this.layer]).lockRotations().setCcdEnabled(true).setLinearDamping(0));
-    this.level.world.createCollider(RAPIER.ColliderDesc.capsule(HALF, RAD).setFriction(0).setDensity(1.2), this.body);
+    this.body = this.level.world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(s.x, s.y + 0.2, LZ[this.layer]).lockRotations().setLinearDamping(0));
+    this.level.world.createCollider(RAPIER.ColliderDesc.capsule(HALF, RAD).setFriction(0).setFrictionCombineRule(RAPIER.CoefficientCombineRule.Min).setDensity(1.2), this.body);
     this.camPos.set(s.x, s.y + 1.6, 7.6);
     this.camLook.set(s.x, s.y + 0.6, 0);
     // death fluff pool (felt bits)
@@ -411,6 +411,14 @@ export class Game {
       // don't glue to walls in the air
       if (!this.grounded && Math.abs(vx) > 0.1 && this.blockedAt(p.z + 0, 0) === false) {
         /* free */
+      }
+      // step assist: hop up small ledges (seesaw ends, thin felt) instead of stalling against them
+      if (this.grounded && ax !== 0 && vy < 1 && !dragging) {
+        const w = L.world;
+        const dir = { x: Math.sign(ax), y: 0, z: 0 };
+        const low = w.castRay(new RAPIER.Ray({ x: p.x, y: p.y - FOOT + 0.06, z: p.z }, dir), RAD + 0.12, true, undefined, undefined, undefined, this.body);
+        const high = w.castRay(new RAPIER.Ray({ x: p.x, y: p.y - FOOT + 0.4, z: p.z }, dir), RAD + 0.2, true, undefined, undefined, undefined, this.body);
+        if (low && !high) vy = 3.6;
       }
       this.body.setLinvel({ x: vx, y: vy, z: vz }, true);
       if (dragging) {

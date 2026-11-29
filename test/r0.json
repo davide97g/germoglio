@@ -1,10 +1,238 @@
 [
- {"hold":["right"],"until":"p.x>-7.4"},
- {"hold":["right","jump"],"press":["jump"],"frames":30},
- {"hold":["right"],"until":"p.x>-3.6"},
- {"hold":["right","jump"],"press":["jump"],"frames":35},
- {"hold":["right"],"until":"p.x>6.5"},
- {"hold":["right"],"press":["down"],"frames":10},
- {"hold":["right"],"until":"p.x>11"},
- {"hold":[],"frames":5}
+{
+"hold": [
+"right"
+],
+"until": "p.x>-7.4"
+},
+{
+"hold": [
+"right",
+"jump"
+],
+"press": [
+"jump"
+],
+"frames": 30
+},
+{
+"hold": [
+"right"
+],
+"until": "p.x>-3.7 && g.grounded"
+},
+{
+"hold": [
+"right",
+"jump"
+],
+"press": [
+"jump"
+],
+"frames": 35
+},
+{
+"hold": [
+"right"
+],
+"until": "p.x>6.5"
+},
+{
+"hold": [
+"right"
+],
+"press": [
+"down"
+],
+"frames": 10
+},
+{
+"hold": [
+"right"
+],
+"until": "p.x>10.8"
+},
+{
+"hold": [],
+"press": [
+"up"
+],
+"frames": 12
+},
+{
+"hold": [],
+"press": [
+"up"
+],
+"frames": 12
+},
+{
+"hold": [
+"right"
+],
+"until": "p.x>11.4"
+},
+{
+"hold": [
+"right",
+"jump"
+],
+"press": [
+"jump"
+],
+"frames": 40
+},
+{
+"hold": [
+"right"
+],
+"until": "p.x>13.6"
+},
+{
+"hold": [
+"right",
+"jump"
+],
+"press": [
+"jump"
+],
+"frames": 40
+},
+{
+"hold": [
+"right"
+],
+"until": "p.x>16.0"
+},
+{
+"hold": [],
+"press": [
+"down"
+],
+"frames": 40
+},
+{
+"hold": [
+"right"
+],
+"until": "g.level.props[0].body.translation().x>22.4",
+"max": 400
+},
+{
+"hold": [
+"left"
+],
+"frames": 14
+},
+{
+"hold": [
+"right",
+"jump"
+],
+"press": [
+"jump"
+],
+"frames": 10
+},
+{
+"hold": [
+"right"
+],
+"until": "g.grounded",
+"max": 60
+},
+{
+"hold": [],
+"frames": 4
+},
+{
+"hold": [
+"right",
+"jump"
+],
+"press": [
+"jump"
+],
+"frames": 10
+},
+{
+"hold": [
+"right",
+"jump"
+],
+"until": "g.grounded",
+"max": 60
+},
+{
+"hold": [
+"right"
+],
+"until": "p.x>34.3",
+"max": 300,
+"log": true
+},
+{
+"hold": [
+"right",
+"jump"
+],
+"press": [
+"jump"
+],
+"frames": 10
+},
+{
+"hold": [
+"right"
+],
+"until": "g.grounded",
+"max": 60,
+"log": true
+},
+{
+"hold": [
+"right"
+],
+"until": "p.x>39.2",
+"max": 200,
+"log": true
+},
+{
+"hold": [
+"right",
+"jump",
+"grab"
+],
+"press": [
+"jump"
+],
+"until": "g.grab",
+"max": 80,
+"log": true
+},
+{
+"hold": [
+"right",
+"grab"
+],
+"until": "g.grab && g.grab.rope && g.grab.rope.angle>0.7",
+"max": 400,
+"log": true
+},
+{
+"hold": [
+"right"
+],
+"until": "g.grounded",
+"max": 120,
+"log": true
+},
+{
+"hold": [
+"right"
+],
+"until": "p.x>50",
+"max": 200,
+"log": true
+}
 ]

@@ -209,17 +209,31 @@ export function makeGermoglio(outfit: Outfit, hq = true): Doll {
   head.scale.copy(headScale);
   headG.add(head);
   if (hq) shells(headGeo, pal.head, headG, headScale, [7, 4]);
-  const facePanel = new THREE.Mesh(new THREE.SphereGeometry(0.303, 40, 24, Math.PI * 0.5 - 0.95, 1.9, Math.PI * 0.5 - 0.62, 1.2), faceWool);
-  facePanel.scale.copy(headScale);
-  facePanel.position.y = -0.02;
+  // cream face: an ellipsoid pushed through the front of the head, so the patch is a soft oval
+  const FC = V(0, -0.035, 0.1),
+    FR = V(0.235, 0.175, 0.205);
+  const facePanel = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), faceWool);
+  facePanel.scale.copy(FR);
+  facePanel.position.copy(FC);
   headG.add(facePanel);
-  // blanket stitch around the face panel
-  for (let i = 0; i < 26; i++) {
-    const a = (i / 26) * Math.PI * 2;
-    const ex = Math.cos(a) * 0.235,
-      ey = Math.sin(a) * 0.16 - 0.02;
-    const ez = Math.sqrt(Math.max(0, 0.3 * 0.3 - (ex / 1.06) ** 2 - (ey / 0.95) ** 2)) * 0.97 + 0.004;
-    stitches.stitch(creamYarn, V(ex, 0.655 + ey, ez), new THREE.Euler(0, Math.atan2(ex, ez) * 0.9, a + Math.PI / 2), 0.02, 0.006);
+  // blanket stitch where the face meets the head (found numerically along each direction)
+  const headZ = (x: number, y: number) => Math.sqrt(Math.max(0, 0.3 * 0.3 - (x / 1.06) ** 2 - (y / 0.95) ** 2)) * 0.97;
+  for (let i = 0; i < 28; i++) {
+    const a = (i / 28) * Math.PI * 2;
+    let sBest = 1;
+    for (let s2 = 0.5; s2 <= 1; s2 += 0.01) {
+      const x = Math.cos(a) * FR.x * s2,
+        y = FC.y + Math.sin(a) * FR.y * s2;
+      const zf = FC.z + FR.z * Math.sqrt(Math.max(0, 1 - s2 * s2));
+      if (zf < headZ(x, y)) {
+        sBest = s2;
+        break;
+      }
+    }
+    const ex = Math.cos(a) * FR.x * sBest,
+      ey = FC.y + Math.sin(a) * FR.y * sBest;
+    const ez = headZ(ex, ey) + 0.006;
+    stitches.stitch(creamYarn, V(ex, 0.655 + ey, ez), new THREE.Euler(0, Math.atan2(ex, ez) * 0.9, a + Math.PI / 2), 0.018, 0.0055);
   }
 
   // eyes
@@ -274,7 +288,7 @@ export function makeGermoglio(outfit: Outfit, hq = true): Doll {
       thread.position.set(0, 0.003, star ? 0.02 : 0.014);
       eye.add(thread);
     }
-    eye.position.set(sx * 0.098, 0.015, 0.282);
+    eye.position.set(sx * 0.095, 0.0, 0.287);
     eye.rotation.set(-0.06, sx * 0.33, 0);
     headG.add(eye);
     eyes.push(eye);
@@ -282,7 +296,7 @@ export function makeGermoglio(outfit: Outfit, hq = true): Doll {
   // little stitched smile
   for (let i = 0; i < 4; i++) {
     const t = -0.6 + (i / 3) * 1.2;
-    stitches.stitch(darkYarn, V(Math.sin(t) * 0.04, 0.655 - 0.085 + (1 - Math.cos(t)) * 0.02, 0.29 - Math.abs(t) * 0.012), new THREE.Euler(0, t * 0.4, Math.PI / 2 + t * 0.9), 0.014, 0.0055);
+    stitches.stitch(darkYarn, V(Math.sin(t) * 0.04, 0.655 - 0.085 + (1 - Math.cos(t)) * 0.02, 0.301 - Math.abs(t) * 0.014), new THREE.Euler(0, t * 0.4, Math.PI / 2 + t * 0.9), 0.014, 0.0055);
   }
   // felt blush with running stitch
   for (const sx of [-1, 1]) {

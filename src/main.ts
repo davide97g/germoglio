@@ -442,7 +442,7 @@ function frame() {
   }
   if (mode === "play" && game) {
     if (input.ui("pause")) setPause(!paused);
-    if (!paused) {
+    if (!paused && !(window as unknown as { freeze?: boolean }).freeze) {
       acc += dt;
       while (acc >= FIX) {
         game.step(FIX);
@@ -519,7 +519,7 @@ if (shared) enterCrea(shared[1]);
   enterCrea,
   shot: (on = true) => document.body.classList.toggle("shot", on),
   /** Run the current level synchronously with a scripted input route; returns where it ended. */
-  sim(route: { hold?: string[]; press?: string[]; frames?: number; until?: string; max?: number }[], maxFrames = 60 * 300) {
+  sim(route: { hold?: string[]; press?: string[]; frames?: number; until?: string; max?: number; log?: boolean }[], maxFrames = 60 * 300) {
     if (!game) return null;
     const g = game;
     const bot = new Set<string>();
@@ -541,6 +541,7 @@ if (shared) enterCrea(shared[1]);
           frames++;
           if (g.state === "finished") break;
         }
+        if ((st as { log?: boolean }).log) log.push(`@${route.indexOf(st)} x=${g.pos.x.toFixed(2)} y=${g.pos.y.toFixed(2)} L${g.layer} ${g.grab?.k ?? "-"} ${g.state}`);
         if (cond && !cond(g, g.pos) && g.state !== "finished") log.push(`timeout: ${st.until} at x=${g.pos.x.toFixed(2)} y=${g.pos.y.toFixed(2)} layer=${g.layer} state=${g.state}`);
         if (g.state === "finished") break;
       }

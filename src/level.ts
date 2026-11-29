@@ -352,7 +352,7 @@ export class Level {
   }
 
   private dynBody(x: number, y: number, z: number, damp = 0.2) {
-    const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(x, y, z).setLinearDamping(damp).setAngularDamping(0.4).setCcdEnabled(true));
+    const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(x, y, z).setLinearDamping(damp).setAngularDamping(0.4));
     body.setEnabledTranslations(true, true, false, true);
     body.setEnabledRotations(false, false, true, true);
     return body;
