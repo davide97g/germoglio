@@ -1,0 +1,10 @@
+[
+ {"hold":["right"],"until":"p.x>-7.4"},
+ {"hold":["right","jump"],"press":["jump"],"frames":30},
+ {"hold":["right"],"until":"p.x>-3.6"},
+ {"hold":["right","jump"],"press":["jump"],"frames":35},
+ {"hold":["right"],"until":"p.x>6.5"},
+ {"hold":["right"],"press":["down"],"frames":10},
+ {"hold":["right"],"until":"p.x>11"},
+ {"hold":[],"frames":5}
+]
