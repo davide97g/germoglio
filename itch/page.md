@@ -37,7 +37,7 @@ CREA
 Un piccolo editor a griglia: cartone, feltro, legno e spugna su tre piani, casse, rocchetti, gomitoli, altalene, corde, bolle, fuoco, partenza e arrivo, adesivi. Provalo al volo, salvalo, e condividilo con un link.
 
 CLASSIFICA
-Scegli un nick (o lascialo vuoto): in classifica va la somma dei tuoi record sui cinque tavoli. La classifica pubblica è anonima, il nick lo vedo solo io.
+Scegli un nick (o lascialo vuoto): in classifica va la somma dei tuoi record sui cinque tavoli. Il nick compare in classifica.
 
 COMANDI
 A/D o frecce muovi, Spazio salta, W/S o su/giù cambia piano, tieni Shift o E per afferrare, Esc pausa, M audio. Funziona col gamepad e col touch (telefono in orizzontale). Se il computer fatica: Opzioni, qualità bassa.

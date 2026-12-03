@@ -12,7 +12,7 @@ import type { LevelDef } from "./level";
 import { load, persist, unlocked, addPrize, recordLevel, totalScore, levelsDone } from "./save";
 import { PIECES, STICKERS, pieceName, type Slot } from "./costumes";
 import { stickerUrl } from "./stickers";
-import { player, setNick, submit, board } from "./scores";
+import { player, setNick, submit, board, shownName } from "./scores";
 import { manager } from "./materials";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -198,10 +198,12 @@ async function showResults(r: Result) {
   if (b && b.rows.length) {
     $("board").innerHTML =
       `<div><span>Classifica (somma dei record)</span><span></span></div>` +
-      b.rows.map((row) => `<div class="${row.me ? "me" : ""}"><span>${row.rank}. ${row.me ? "TU" : row.tag}</span><span>${row.score}</span></div>`).join("") +
+      b.rows.map((row) => `<div class="${row.me ? "me" : ""}"><span>${row.rank}. ${row.me ? "TU" : escH(shownName(row))}</span><span>${row.score}</span></div>`).join("") +
       (b.me && rank && rank > 5 ? `<div class="me"><span>${rank}. TU</span><span>${b.me.score}</span></div>` : "");
   }
 }
+
+const escH = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 // ---------- hub ----------
 function toHub() {
